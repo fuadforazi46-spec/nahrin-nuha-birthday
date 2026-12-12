@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#fff0f6">
+<title>For Nahrin Nuha Khan ♡</title>
+<style>
+:root{--pink:#f58fb3;--deep:#a84f75;--pale:#fff0f6;--cream:#fffaf6;--text:#70465a}
+*{box-sizing:border-box}body{margin:0;background:linear-gradient(145deg,#fff7fb,#fff3e8);color:var(--text);font-family:Georgia,serif;text-align:center;overflow-x:hidden}
+main{max-width:900px;margin:auto;padding:22px 16px 60px}.hero{min-height:90vh;display:flex;flex-direction:column;justify-content:center;align-items:center}
+.kicker{font:11px Arial,sans-serif;letter-spacing:3px;text-transform:uppercase;color:#c47c98}
+h1{font-size:clamp(2.3rem,8vw,4.7rem);font-weight:normal;margin:14px 0;color:#a84f75}h2{font-size:2rem;font-weight:normal;margin:8px 0 16px}
+p{line-height:1.75}.gift{font-size:100px;animation:bob 1.8s ease-in-out infinite;cursor:pointer}
+@keyframes bob{50%{transform:translateY(-12px) rotate(4deg)}}
+button{border:0;border-radius:30px;background:var(--pink);color:white;padding:14px 23px;font-size:15px;cursor:pointer;box-shadow:0 7px 18px #df91ae55}
+button.secondary{background:#fff;color:var(--deep);border:1px solid #f3c6d6;box-shadow:none}
+.panel{background:#ffffffd9;border:1px solid #f5d4df;border-radius:25px;padding:26px;margin:22px 0;box-shadow:0 12px 34px #d98ba51a}
+.hidden{display:none!important}.gallery{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.gallery img{width:100%;height:230px;object-fit:cover;border-radius:17px;border:3px solid white;box-shadow:0 5px 18px #b76e8820}
+.letter{background:#fff9f0;border:1px dashed #e8adc2;padding:23px;border-radius:18px;text-align:left;white-space:pre-line;line-height:1.8}
+.cake{font-size:94px;display:inline-block;cursor:pointer;animation:bob 2s infinite}
+.count{font: bold clamp(22px,5vw,32px) Arial;color:#cf7295}.count small{font-size:11px;display:block;color:#9c7182;font-weight:normal;margin-top:8px}
+.heart{position:fixed;bottom:-35px;pointer-events:none;animation:up 6s linear forwards;z-index:5}
+@keyframes up{to{transform:translateY(-110vh) rotate(35deg);opacity:0}}
+footer{font:12px Arial;color:#b27d91;margin-top:35px}
+@media(min-width:650px){.gallery{grid-template-columns:repeat(3,1fr)}.gallery img{height:260px}}
+</style>
+</head>
+<body><main>
+<section class="hero" id="intro">
+<div class="kicker">a tiny surprise, made with love</div>
+<div class="gift">🎁</div>
+<h1>Hey Nahrin…</h1>
+<p>Someone made something special just for you.<br>Ready to open your little birthday surprise?</p>
+<button onclick="openSurprise()">Open your surprise ♡</button>
+</section>
+<div id="content" class="hidden">
+<section class="panel"><div class="kicker">today is all about you</div>
+<h1>Happy Birthday,<br>Nahrin Nuha Khan! 🎀</h1>
+<p>May your day be sprinkled with happiness, laughter, sweet memories and all your favourite things.</p>
+<button class="secondary" id="musicBtn" onclick="toggleMusic()">♫ Play a soft birthday melody</button>
+</section>
+<section class="panel"><div class="kicker">our little memory lane</div><h2>Favourite Moments 📸</h2>
+<p>Six little snapshots to keep these memories close.</p>
+<div class="gallery">
+<img src="photos/photo-1.jpg" alt="Birthday memory 1"><img src="photos/photo-2.jpg" alt="Birthday memory 2">
+<img src="photos/photo-3.jpg" alt="Birthday memory 3"><img src="photos/photo-4.jpg" alt="Birthday memory 4">
+<img src="photos/photo-5.jpg" alt="Birthday memory 5"><img src="photos/photo-6.jpg" alt="Birthday memory 6">
+</div></section>
+<section class="panel"><div class="kicker">a note from my heart</div><h2>A Little Letter 💌</h2>
+<div class="letter">Dear Nahrin,
+
+Happy birthday to one of the sweetest people in my life! 💗
+
+Some of the best memories are made from the simplest moments — random laughs, silly conversations, little adventures and all those times we made an ordinary day feel special. I’m so grateful for every memory we’ve made and excited for all the ones still waiting for us.
+
+May your days be filled with kindness, happiness, new adventures and everything your heart wishes for. Never stop being your lovely, wonderfully unique self.
+
+Thank you for being my best friend. Here's to more laughter, more memories and many more birthdays!
+
+With lots of love,
+Your best friend ♡</div></section>
+<section class="panel"><div class="kicker">make a wish</div><h2>A Cake Just for You</h2>
+<div class="cake" onclick="wish()">🎂</div><p id="cakeMsg">Tap the cake and make a wish! ✨</p></section>
+<section class="panel"><div class="kicker">one more little surprise</div><h2>Open Your Birthday Gift 🎁</h2>
+<div class="gift" id="gift">🎁</div><button onclick="unwrap()">Unwrap it!</button>
+<p id="giftMsg" class="hidden">Surprise! Your gift is a whole year of friendship, laughter and lovely memories. 💝</p></section>
+<section class="panel"><div class="kicker">counting down to more memories</div><h2>Until Your Next Birthday ⏳</h2>
+<div class="count" id="countdown">Loading…</div></section>
+<footer>Made with ♡, just for you, Nahrin.</footer>
+</div></main>
+<script>
+function openSurprise(){document.getElementById('intro').classList.add('hidden');document.getElementById('content').classList.remove('hidden');sprinkle();window.scrollTo(0,0)}
+function sprinkle(){for(let i=0;i<20;i++)setTimeout(()=>{let e=document.createElement('span');e.className='heart';e.textContent=['💗','🌸','💕','✨','🌷'][Math.floor(Math.random()*5)];e.style.left=Math.random()*100+'vw';e.style.fontSize=(18+Math.random()*20)+'px';document.body.appendChild(e);setTimeout(()=>e.remove(),6100)},i*100)}
+function wish(){document.querySelector('.cake').textContent='🍰';document.getElementById('cakeMsg').textContent='Wish sent into the universe! ✨💗';sprinkle()}
+function unwrap(){document.getElementById('gift').textContent='💝';document.getElementById('giftMsg').classList.remove('hidden');sprinkle()}
+let ctx=null,playing=false,timer=null;
+function toggleMusic(){let b=document.getElementById('musicBtn');if(!playing){ctx=new(window.AudioContext||window.webkitAudioContext)();let notes=[523.25,659.25,587.33,523.25,392,440,523.25,659.25];let i=0;function play(){if(!playing)return;let o=ctx.createOscillator(),g=ctx.createGain();o.type='sine';o.frequency.value=notes[i++%notes.length];g.gain.setValueAtTime(.0001,ctx.currentTime);g.gain.exponentialRampToValueAtTime(.055,ctx.currentTime+.03);g.gain.exponentialRampToValueAtTime(.0001,ctx.currentTime+.42);o.connect(g);g.connect(ctx.destination);o.start();o.stop(ctx.currentTime+.44)}playing=true;play();timer=setInterval(play,470);b.textContent='♫ Pause melody'}else{playing=false;clearInterval(timer);ctx.close();b.textContent='♫ Play a soft birthday melody'}}
+function update(){let now=new Date(),target=new Date(now.getFullYear(),11,13);if(target<=now)target.setFullYear(target.getFullYear()+1);let ms=target-now,d=Math.floor(ms/86400000),h=Math.floor(ms%86400000/3600000),m=Math.floor(ms%3600000/60000);document.getElementById('countdown').innerHTML=d+' days · '+h+' hours · '+m+' minutes<small>until December 13</small>'}
+update();setInterval(update,60000);
+</script></body></html>
